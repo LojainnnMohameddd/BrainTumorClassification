@@ -1,227 +1,165 @@
-🧠 Brain Tumor Classification Using Deep Learning
+# 🧠 Brain Tumor Classification Using Deep Learning
+## EfficientNetB3 & MobileNetV3-Large (Ensemble Model)
 
-EfficientNetB3 & MobileNetV3-Large with Ensemble Learning
+---
 
-📌 Project Overview
+## 📌 Project Overview
+This project aims to **classify brain MRI images** into four tumor categories using deep learning.
+A complete **Computer Vision pipeline** is implemented following academic requirements:
 
-This project focuses on classifying brain MRI images into four categories:
+1. **Acquisition**
+2. **Enhancement**
+3. **Segmentation (Implicit)**
+4. **Recognition (Classification)**
 
-No Tumor
+Two pretrained CNN models are used:
+- **EfficientNetB3**
+- **MobileNetV3-Large**
 
-Glioma Tumor
+Their predictions are combined using **Ensemble Learning** to improve accuracy and robustness.
 
-Meningioma Tumor
+---
 
-Pituitary Tumor
+## 🎯 Objective
+- Build an accurate brain tumor classification system.
+- Apply a full CV workflow from data acquisition to evaluation.
+- Improve performance using ensemble learning instead of a single model.
 
-The full Computer Vision pipeline is implemented end-to-end, following the required academic phases:
+---
 
-Acquisition
+## 📊 Dataset Description
+- **Source:** Kaggle – Brain Tumor Classification MRI Dataset
+- **Total Images:** 2870 MRI images
+- **Image Size:** 224 × 224
+- **Color Format:** RGB
 
-Enhancement
+### Dataset Structure
 
-Segmentation (Implicit)
+---
 
-Recognition (Classification)
+## 🧩 Classes
+| Label | Class Name |
+|------|------------|
+| 0 | No Tumor |
+| 1 | Glioma Tumor |
+| 2 | Meningioma Tumor |
+| 3 | Pituitary Tumor |
 
-Two powerful deep learning models are used:
+---
 
-EfficientNetB3
+## 🔵 Phase 1: Acquisition
+In this phase, MRI images are collected and prepared for processing.
 
-MobileNetV3-Large
+### Steps:
+- Read images using **OpenCV**
+- Resize all images to **224 × 224**
+- Convert color channels from **BGR → RGB**
+- Store images and labels in NumPy arrays
 
-Their predictions are combined using Ensemble Learning to improve accuracy and stability.
+📌 This phase ensures data consistency and standardization.
 
-📄 This implementation is based on the notebook documented in the attached project file 
+---
 
-BrainTumorDetection_EfficientNe…
+## 🟩 Phase 2: Enhancement
+The goal of this phase is to improve image quality and increase dataset diversity.
 
-🎯 Objective
+### 🔧 Data Augmentation Techniques
+- Rotation
+- Width & height shifting
+- Zooming
+- Shearing
+- Brightness adjustment
+- Horizontal flipping
 
-Build a robust brain tumor classification system using deep learning.
+### 🔧 Preprocessing
+- **EfficientNetB3:** EfficientNet-specific preprocessing
+- **MobileNetV3:** MobileNetV3-specific preprocessing
 
-Apply a complete CV workflow as required in academic projects.
+📌 Data enhancement reduces overfitting and improves generalization.
 
-Achieve higher accuracy than traditional single-model approaches by using ensemble learning.
+---
 
-📊 Dataset
+## 🟨 Phase 3: Segmentation (Implicit)
+No explicit segmentation model (e.g., U-Net) is used due to the absence of segmentation masks.
 
-Source: Kaggle – Brain Tumor Classification MRI Dataset
+### Implicit Segmentation Explanation:
+- CNN convolutional layers learn feature maps
+- Tumor regions are automatically highlighted
+- Irrelevant background information is suppressed
 
-Structure:
+📌 Feature-based localization satisfies the segmentation requirement.
 
-Training/
-  ├── no_tumor
-  ├── glioma_tumor
-  ├── meningioma_tumor
-  └── pituitary_tumor
+---
 
+## 🟥 Phase 4: Recognition (Classification)
 
-Total Images: 2870 MRI images
+### Models Used
+#### ✔ EfficientNetB3
+- Strong feature extractor
+- Pretrained on ImageNet
+- Fine-tuned for medical images
 
-Image Size: Resized to 224 × 224
+#### ✔ MobileNetV3-Large
+- Lightweight and efficient
+- High performance with lower computational cost
 
-Color Format: Converted from BGR to RGB
+### Classification Head
+- Global Average Pooling
+- Batch Normalization
+- Dropout layers
+- Dense layer with Softmax activation
 
-🧩 Classes
-Class Index	Tumor Type
-0	No Tumor
-1	Glioma Tumor
-2	Meningioma Tumor
-3	Pituitary Tumor
-🔵 Phase 1: Acquisition
+---
 
-In this phase, MRI images are collected and standardized.
+## 🔁 Training Strategy
+- **Stratified K-Fold Cross Validation** (3 folds)
+- **Two-stage training:**
+  - Stage 1: Frozen backbone
+  - Stage 2: Fine-tuning last layers
+- **Loss Function:** Weighted Focal Loss with Label Smoothing
+- **Optimizer:** Adam
+- **Callbacks:**
+  - Early Stopping
+  - ReduceLROnPlateau
+  - Model Checkpoint
 
-Steps:
+---
 
-Read images using OpenCV
+## 🤝 Ensemble Learning
+Final predictions are calculated as:
 
-Resize all images to (224 × 224)
 
-Convert color channels from BGR → RGB
+📌 Ensemble learning improves stability and overall performance.
 
-Store images and labels in NumPy arrays
+---
 
-📌 This ensures all data is consistent and ready for processing.
+## 📈 Results
 
-🟩 Phase 2: Enhancement
+### 🔹 Overall Ensemble Accuracy
+**93% Accuracy**
 
-This phase improves image quality and increases dataset diversity using Data Augmentation.
+### 🔹 Classification Report
+| Class | Precision | Recall | F1-score |
+|------|----------|--------|----------|
+| No Tumor | 0.94 | 0.99 | 0.96 |
+| Glioma Tumor | 0.94 | 0.93 | 0.94 |
+| Meningioma Tumor | 0.92 | 0.83 | 0.87 |
+| Pituitary Tumor | 0.91 | 0.99 | 0.95 |
 
-Applied Augmentations:
+📌 Meningioma tumors were the most challenging class.
 
-Rotation
+---
 
-Width & height shifting
+## 🧠 Conclusion
+- The ensemble model achieved **high accuracy and robustness**.
+- Implicit segmentation via CNNs proved effective.
+- Data augmentation and class weighting improved model performance.
+- The project successfully implements a **complete Computer Vision pipeline**.
 
-Zooming
+---
 
-Shearing
-
-Brightness adjustment
-
-Horizontal flipping
-
-Preprocessing:
-
-EfficientNetB3: uses its specific preprocess_input
-
-MobileNetV3: uses its own preprocess_input
-
-📌 These techniques reduce overfitting and improve model generalization.
-
-🟨 Phase 3: Segmentation (Implicit Segmentation)
-
-No explicit segmentation model (e.g., U-Net) is used because the dataset does not include segmentation masks.
-
-Why implicit segmentation?
-
-CNNs automatically learn feature maps
-
-These feature maps highlight regions of interest (tumor areas)
-
-Background information is suppressed during convolution
-
-📌 This feature-based localization satisfies the segmentation requirement academically.
-
-🟥 Phase 4: Recognition (Classification)
-Models Used:
-✔ EfficientNetB3
-
-Strong feature extraction capability
-
-Pretrained on ImageNet
-
-Fine-tuned on MRI images
-
-✔ MobileNetV3-Large
-
-Lightweight and fast
-
-Suitable for efficient medical image classification
-
-Architecture Additions:
-
-Global Average Pooling
-
-Batch Normalization
-
-Dropout layers
-
-Dense classification head with Softmax
-
-🔁 Training Strategy
-
-Stratified K-Fold Cross Validation (3 folds)
-
-Two-stage training:
-
-Frozen backbone
-
-Fine-tuning last layers
-
-Loss Function:
-
-Weighted Focal Loss
-
-Label Smoothing
-
-Optimizer: Adam
-
-Callbacks:
-
-Early Stopping
-
-ReduceLROnPlateau
-
-Model Checkpoint
-
-🤝 Ensemble Learning
-
-The final prediction is computed as:
-
-Final Prediction = (EfficientNetB3 + MobileNetV3) / 2
-
-
-📌 This improves:
-
-Overall accuracy
-
-Model robustness
-
-Class balance performance
-
-📈 Results
-🔹 Ensemble Accuracy
-
-Overall Accuracy: 93%
-
-🔹 Classification Performance (Ensemble)
-Class	Precision	Recall	F1-Score
-No Tumor	0.94	0.99	0.96
-Glioma Tumor	0.94	0.93	0.94
-Meningioma Tumor	0.92	0.83	0.87
-Pituitary Tumor	0.91	0.99	0.95
-
-📌 Meningioma tumors were the most challenging class due to visual similarity.
-
-🧠 Conclusion
-
-The ensemble of EfficientNetB3 + MobileNetV3-Large achieved high and stable performance.
-
-Implicit segmentation via CNN feature maps proved effective.
-
-Data augmentation and class weighting significantly improved results.
-
-The project successfully implements a complete Computer Vision pipeline suitable for academic and practical applications.
-
-🚀 Future Improvements
-
-Add explicit segmentation (U-Net) if masks become available
-
-Try attention mechanisms (SE / CBAM)
-
-Deploy as a web or mobile application
-
-Test on external MRI datasets
+## 🚀 Future Work
+- Apply explicit segmentation if masks are available
+- Use attention mechanisms (CBAM / SE)
+- Deploy the model as a web or mobile application
+- Evaluate on external MRI datasets
